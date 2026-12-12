@@ -1,0 +1,306 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoRent - Location de voitures</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">Auto<span>Rent.</span></div>
+
+            <ul class="nav-links">
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#vehicules">Véhicules</a></li>
+                <li><a href="#services">Nos services</a></li>
+                <li><a href="#reservation">Réservation</a></li>
+                <li><a href="#admin">Administration</a></li>
+            </ul>
+
+            <a href="#vehicules" class="nav-button">Louer une voiture</a>
+        </nav>
+    </header>
+
+    <!-- PAGE D'ACCUEIL -->
+    <section class="hero" id="accueil">
+
+        <div class="hero-content">
+            <p class="subtitle">BIENVENUE CHEZ AUTORENT</p>
+
+            <h1>
+                Trouvez la voiture idéale
+                pour vos déplacements.
+            </h1>
+
+            <p class="hero-description">
+                Découvrez notre large gamme de véhicules
+                et profitez d'une expérience de location
+                simple, rapide et confortable.
+            </p>
+
+            <a href="#vehicules" class="main-button">
+                Découvrir nos véhicules
+            </a>
+        </div>
+
+    </section>
+
+    <!-- NOS SERVICES -->
+    <section class="services" id="services">
+
+        <h2>Pourquoi choisir AutoRent ?</h2>
+
+        <p class="section-description">
+            Nous vous proposons des services adaptés à vos besoins.
+        </p>
+
+        <div class="service-container">
+
+            <div class="service-card">
+                <div class="service-icon">🚗</div>
+                <h3>Large choix</h3>
+                <p>Plusieurs catégories de voitures selon vos besoins.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">💰</div>
+                <h3>Prix accessibles</h3>
+                <p>Des tarifs adaptés à tous les budgets.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">⚡</div>
+                <h3>Réservation facile</h3>
+                <p>Réservez votre voiture en quelques étapes.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- LISTE DES VEHICULES -->
+    <section class="vehicles" id="vehicules">
+
+        <h2>Nos véhicules</h2>
+
+        <p class="section-description">
+            Choisissez le véhicule qui correspond à vos besoins.
+        </p>
+
+        <!-- FILTRES -->
+        <div class="filters">
+
+            <select>
+                <option value="">Toutes les catégories</option>
+                <option>Économique</option>
+                <option>Berline</option>
+                <option>SUV</option>
+                <option>Luxe</option>
+            </select>
+
+            <select>
+                <option value="">Trier par tarif</option>
+                <option>Prix croissant</option>
+                <option>Prix décroissant</option>
+            </select>
+
+        </div>
+
+        <!-- CARTES DES VOITURES -->
+        <div class="vehicle-container">
+
+            <div class="vehicle-card">
+                <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800"
+                     alt="Renault Clio">
+
+                <div class="vehicle-info">
+                    <span class="category">Économique</span>
+                    <h3>Renault Clio</h3>
+
+                    <p>⛽ Essence | ⚙ Manuelle | 👥 5 places</p>
+
+                    <div class="price">
+                        250 DH <span>/ jour</span>
+                    </div>
+
+                    <a href="#reservation" class="reserve-button">
+                        Réserver
+                    </a>
+                </div>
+            </div>
+
+            <div class="vehicle-card">
+                <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800"
+                     alt="Chevrolet Camaro">
+
+                <div class="vehicle-info">
+                    <span class="category">Sportive</span>
+                    <h3>Chevrolet Camaro</h3>
+
+                    <p>⛽ Essence | ⚙ Automatique | 👥 4 places</p>
+
+                    <div class="price">
+                        900 DH <span>/ jour</span>
+                    </div>
+
+                    <a href="#reservation" class="reserve-button">
+                        Réserver
+                    </a>
+                </div>
+            </div>
+
+            <div class="vehicle-card">
+                <img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=800"
+                     alt="Range Rover">
+
+                <div class="vehicle-info">
+                    <span class="category">SUV</span>
+                    <h3>Range Rover</h3>
+
+                    <p>⛽ Diesel | ⚙ Automatique | 👥 5 places</p>
+
+                    <div class="price">
+                        1200 DH <span>/ jour</span>
+                    </div>
+
+                    <a href="#reservation" class="reserve-button">
+                        Réserver
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- RESERVATION -->
+    <section class="reservation" id="reservation">
+
+        <h2>Réserver votre véhicule</h2>
+
+        <p class="section-description">
+            Remplissez le formulaire pour envoyer votre demande.
+        </p>
+
+        <div class="reservation-box">
+
+            <form>
+
+                <div class="form-group">
+                    <label>Nom complet</label>
+                    <input type="text" placeholder="Votre nom complet" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Adresse e-mail</label>
+                    <input type="email" placeholder="exemple@gmail.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Téléphone</label>
+                    <input type="tel" placeholder="Votre numéro de téléphone" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Choisir un véhicule</label>
+                    <select required>
+                        <option value="">Sélectionner une voiture</option>
+                        <option>Renault Clio</option>
+                        <option>Chevrolet Camaro</option>
+                        <option>Range Rover</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label>Date de départ</label>
+                        <input type="date" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Date de retour</label>
+                        <input type="date" required>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="submit-button">
+                    Envoyer ma demande
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+    <!-- ESPACE ADMINISTRATION -->
+    <section class="admin" id="admin">
+
+        <h2>Espace administration</h2>
+
+        <p class="section-description">
+            Gestion des demandes de location reçues.
+        </p>
+
+        <div class="admin-box">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Client</th>
+                        <th>Véhicule</th>
+                        <th>Départ</th>
+                        <th>Retour</th>
+                        <th>Statut</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Ahmed</td>
+                        <td>Renault Clio</td>
+                        <td>15/12/2026</td>
+                        <td>18/12/2026</td>
+                        <td><span class="pending">En attente</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>Yasmine</td>
+                        <td>Range Rover</td>
+                        <td>20/12/2026</td>
+                        <td>23/12/2026</td>
+                        <td><span class="accepted">Confirmée</span></td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+
+        <div class="footer-logo">Auto<span>Rent.</span></div>
+
+        <p>Votre confort, notre priorité.</p>
+
+        <p class="copyright">
+            © 2026 AutoRent - Tous droits réservés.
+        </p>
+
+    </footer>
+
+</body>
+</html>
+
