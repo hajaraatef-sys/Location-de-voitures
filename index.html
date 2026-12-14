@@ -96,18 +96,19 @@
         <!-- FILTRES -->
         <div class="filters">
 
-            <select>
+            <select id="category-filter">
                 <option value="">Toutes les catégories</option>
-                <option>Économique</option>
-                <option>Berline</option>
-                <option>SUV</option>
-                <option>Luxe</option>
+                <option value="Économique">Économique</option>
+                <option value="Sportive">Sportive</option>
+                <option value="Berline">Berline</option>
+                <option value="SUV">SUV</option>
+                <option value="Luxe">Luxe</option>
             </select>
 
-            <select>
+            <select id="price-sort">
                 <option value="">Trier par tarif</option>
-                <option>Prix croissant</option>
-                <option>Prix décroissant</option>
+                <option value="asc">Prix croissant</option>
+                <option value="desc">Prix décroissant</option>
             </select>
 
         </div>
@@ -115,7 +116,7 @@
         <!-- CARTES DES VOITURES -->
         <div class="vehicle-container">
 
-            <div class="vehicle-card">
+            <div class="vehicle-card" data-category="Économique" data-price="250">
                 <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800"
                      alt="Renault Clio">
 
@@ -129,13 +130,13 @@
                         250 DH <span>/ jour</span>
                     </div>
 
-                    <a href="#reservation" class="reserve-button">
+                    <a href="#reservation" class="reserve-button" data-vehicle="Renault Clio">
                         Réserver
                     </a>
                 </div>
             </div>
 
-            <div class="vehicle-card">
+            <div class="vehicle-card" data-category="Sportive" data-price="900">
                 <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800"
                      alt="Chevrolet Camaro">
 
@@ -149,13 +150,13 @@
                         900 DH <span>/ jour</span>
                     </div>
 
-                    <a href="#reservation" class="reserve-button">
+                    <a href="#reservation" class="reserve-button" data-vehicle="Chevrolet Camaro">
                         Réserver
                     </a>
                 </div>
             </div>
 
-            <div class="vehicle-card">
+            <div class="vehicle-card" data-category="SUV" data-price="1200">
                 <img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=800"
                      alt="Range Rover">
 
@@ -169,7 +170,7 @@
                         1200 DH <span>/ jour</span>
                     </div>
 
-                    <a href="#reservation" class="reserve-button">
+                    <a href="#reservation" class="reserve-button" data-vehicle="Range Rover">
                         Réserver
                     </a>
                 </div>
@@ -190,26 +191,26 @@
 
         <div class="reservation-box">
 
-            <form>
+            <form id="reservation-form">
 
                 <div class="form-group">
                     <label>Nom complet</label>
-                    <input type="text" placeholder="Votre nom complet" required>
+                    <input type="text" name="name" placeholder="Votre nom complet" required>
                 </div>
 
                 <div class="form-group">
                     <label>Adresse e-mail</label>
-                    <input type="email" placeholder="exemple@gmail.com" required>
+                    <input type="email" name="email" placeholder="exemple@gmail.com" required>
                 </div>
 
                 <div class="form-group">
                     <label>Téléphone</label>
-                    <input type="tel" placeholder="Votre numéro de téléphone" required>
+                    <input type="tel" name="phone" placeholder="Votre numéro de téléphone" required>
                 </div>
 
                 <div class="form-group">
                     <label>Choisir un véhicule</label>
-                    <select required>
+                    <select name="vehicle" id="reservation-vehicle" required>
                         <option value="">Sélectionner une voiture</option>
                         <option>Renault Clio</option>
                         <option>Chevrolet Camaro</option>
@@ -221,12 +222,14 @@
 
                     <div class="form-group">
                         <label>Date de départ</label>
-                        <input type="date" required>
+                        <input type="date" name="departure" id="departure-date"
+                               lang="fr" required>
                     </div>
 
                     <div class="form-group">
                         <label>Date de retour</label>
-                        <input type="date" required>
+                        <input type="date" name="return" id="return-date"
+                               lang="fr" required>
                     </div>
 
                 </div>
@@ -234,6 +237,8 @@
                 <button type="submit" class="submit-button">
                     Envoyer ma demande
                 </button>
+
+                <p id="reservation-message" aria-live="polite" style="margin-top: 15px; text-align: center;"></p>
 
             </form>
 
@@ -264,7 +269,7 @@
                     </tr>
                 </thead>
 
-                <tbody>
+                <tbody id="reservation-rows">
                     <tr>
                         <td>Ahmed</td>
                         <td>Renault Clio</td>
@@ -300,6 +305,169 @@
         </p>
 
     </footer>
+
+    <script>
+        const categoryFilter = document.getElementById("category-filter");
+        const priceSort = document.getElementById("price-sort");
+        const vehicleContainer = document.querySelector(".vehicle-container");
+        const vehicleCards = Array.from(document.querySelectorAll(".vehicle-card"));
+
+        function updateVehicles() {
+            const selectedCategory = categoryFilter.value;
+
+            vehicleCards.forEach((card) => {
+                const matchesCategory =
+                    !selectedCategory ||
+                    card.dataset.category === selectedCategory;
+
+                card.hidden = !matchesCategory;
+            });
+
+            if (priceSort.value) {
+                const visibleCards = vehicleCards.filter((card) => !card.hidden);
+                const direction = priceSort.value === "asc" ? 1 : -1;
+
+                visibleCards
+                    .sort(
+                        (firstCard, secondCard) =>
+                            direction *
+                            (Number(firstCard.dataset.price) -
+                                Number(secondCard.dataset.price))
+                    )
+                    .forEach((card) => vehicleContainer.appendChild(card));
+            }
+        }
+
+        categoryFilter.addEventListener("change", updateVehicles);
+        priceSort.addEventListener("change", updateVehicles);
+
+        const reservationForm = document.getElementById("reservation-form");
+        const reservationVehicle = document.getElementById("reservation-vehicle");
+        const departureDate = document.getElementById("departure-date");
+        const returnDate = document.getElementById("return-date");
+        const reservationRows = document.getElementById("reservation-rows");
+        const reservationMessage = document.getElementById("reservation-message");
+
+        document.querySelectorAll(".reserve-button").forEach((button) => {
+            button.addEventListener("click", () => {
+                reservationVehicle.value = button.dataset.vehicle;
+            });
+        });
+
+        const today = new Date();
+        const todayValue = [
+            today.getFullYear(),
+            String(today.getMonth() + 1).padStart(2, "0"),
+            String(today.getDate()).padStart(2, "0")
+        ].join("-");
+
+        departureDate.min = todayValue;
+        returnDate.min = todayValue;
+
+        function formatDate(dateValue) {
+            return dateValue.includes("/")
+                ? dateValue
+                : dateValue.split("-").reverse().join("/");
+        }
+
+        function parseDate(dateValue) {
+            if (dateValue.includes("/")) {
+                const [day, month, year] = dateValue.split("/").map(Number);
+                return new Date(year, month - 1, day);
+            }
+
+            const [year, month, day] = dateValue.split("-").map(Number);
+            return new Date(year, month - 1, day);
+        }
+
+        departureDate.addEventListener("change", () => {
+            returnDate.min = departureDate.value || todayValue;
+
+            if (returnDate.value && returnDate.value < returnDate.min) {
+                returnDate.value = "";
+            }
+        });
+
+        function addReservationRow(reservation) {
+            const row = document.createElement("tr");
+
+            const nameCell = document.createElement("td");
+            nameCell.textContent = reservation.name;
+
+            const vehicleCell = document.createElement("td");
+            vehicleCell.textContent = reservation.vehicle;
+
+            const departureCell = document.createElement("td");
+            departureCell.textContent = formatDate(reservation.departure);
+
+            const returnCell = document.createElement("td");
+            returnCell.textContent = formatDate(reservation.returnDate);
+
+            const statusCell = document.createElement("td");
+            const status = document.createElement("span");
+            status.className = "pending";
+            status.textContent = "En attente";
+            statusCell.appendChild(status);
+
+            row.append(nameCell, vehicleCell, departureCell, returnCell, statusCell);
+            reservationRows.appendChild(row);
+        }
+
+        let savedReservations = [];
+
+        try {
+            savedReservations = JSON.parse(localStorage.getItem("reservations")) || [];
+        } catch {
+            savedReservations = [];
+        }
+
+        savedReservations.forEach(addReservationRow);
+
+        reservationForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+
+            const departure = parseDate(departureDate.value);
+            const returnValue = parseDate(returnDate.value);
+
+            if (!departureDate.value || !returnDate.value) {
+                reservationMessage.style.color = "#b00020";
+                reservationMessage.textContent =
+                    "Sélectionnez les deux dates dans le calendrier.";
+                (!departureDate.value ? departureDate : returnDate).focus();
+                return;
+            }
+
+            if (returnValue < departure) {
+                reservationMessage.style.color = "#b00020";
+                reservationMessage.textContent =
+                    "La date de retour doit être après la date de départ.";
+                returnDate.focus();
+                return;
+            }
+
+            const formData = new FormData(reservationForm);
+            const reservation = {
+                name: formData.get("name").trim(),
+                email: formData.get("email").trim(),
+                phone: formData.get("phone").trim(),
+                vehicle: formData.get("vehicle"),
+                departure: formData.get("departure"),
+                returnDate: formData.get("return")
+            };
+
+            savedReservations.push(reservation);
+            localStorage.setItem("reservations", JSON.stringify(savedReservations));
+            addReservationRow(reservation);
+
+            reservationMessage.style.color = "green";
+            reservationMessage.textContent =
+                "Votre demande a été enregistrée et est visible dans l'administration.";
+
+            reservationForm.reset();
+            departureDate.min = todayValue;
+            returnDate.min = todayValue;
+        });
+    </script>
 
 </body>
 </html>
