@@ -1,20 +1,29 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+    <!-- Encodage des caracteres accentues -->
     <meta charset="UTF-8">
+
+    <!-- Ajuste automatiquement la page sur les mobiles -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Titre affiche dans l'onglet du navigateur -->
     <title>AutoRent - Location de voitures</title>
+
+    <!-- Lien vers la feuille de styles CSS -->
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+    <!-- En-tete contenant la navigation principale -->
+    <header class="site-header">
+        <nav class="navbar" aria-label="Navigation principale">
+            <!-- Logo du site -->
+            <a class="logo" href="#accueil" aria-label="Retour a l'accueil">
+                Auto<span>Rent.</span>
+            </a>
 
-    <!-- NAVIGATION -->
-    <header>
-        <nav class="navbar">
-            <div class="logo">Auto<span>Rent.</span></div>
-
+            <!-- Liste des liens internes vers les sections de la page -->
             <ul class="nav-links">
                 <li><a href="#accueil">Accueil</a></li>
                 <li><a href="#vehicules">Véhicules</a></li>
@@ -27,448 +36,298 @@
         </nav>
     </header>
 
-    <!-- PAGE D'ACCUEIL -->
-    <section class="hero" id="accueil">
+    <!-- PAGE D'ACCUEIL : presentation principale du site -->
+    <main>
+        <section class="hero" id="accueil">
+            <div class="hero-content">
+                <p class="subtitle">Bienvenue chez AutoRent</p>
 
-        <div class="hero-content">
-            <p class="subtitle">BIENVENUE CHEZ AUTORENT</p>
+                <h1>Trouvez la voiture idéale pour vos déplacements.</h1>
 
-            <h1>
-                Trouvez la voiture idéale
-                pour vos déplacements.
-            </h1>
+                <p class="hero-description">
+                    Découvrez notre large gamme de véhicules et profitez
+                    d'une expérience de location simple, rapide et confortable.
+                </p>
 
-            <p class="hero-description">
-                Découvrez notre large gamme de véhicules
-                et profitez d'une expérience de location
-                simple, rapide et confortable.
+                <a href="#vehicules" class="main-button">
+                    Découvrir nos véhicules
+                </a>
+            </div>
+        </section>
+
+        <!-- SECTION SERVICES : presentation des avantages -->
+        <section class="services" id="services">
+            <h2>Pourquoi choisir AutoRent ?</h2>
+
+            <p class="section-description">
+                Nous vous proposons des services adaptés à vos besoins.
             </p>
 
-            <a href="#vehicules" class="main-button">
-                Découvrir nos véhicules
-            </a>
-        </div>
+            <div class="service-container">
+                <!-- Carte individuelle de service -->
+                <article class="service-card">
+                    <div class="service-icon" aria-hidden="true">🚗</div>
+                    <h3>Large choix</h3>
+                    <p>Plusieurs catégories de voitures selon vos besoins.</p>
+                </article>
 
-    </section>
+                <article class="service-card">
+                    <div class="service-icon" aria-hidden="true">💰</div>
+                    <h3>Prix accessibles</h3>
+                    <p>Des tarifs adaptés à tous les budgets.</p>
+                </article>
 
-    <!-- NOS SERVICES -->
-    <section class="services" id="services">
+                <article class="service-card">
+                    <div class="service-icon" aria-hidden="true">⚡</div>
+                    <h3>Réservation facile</h3>
+                    <p>Réservez votre voiture en quelques étapes.</p>
+                </article>
+            </div>
+        </section>
 
-        <h2>Pourquoi choisir AutoRent ?</h2>
+        <!-- SECTION VEHICULES : filtres et cartes -->
+        <section class="vehicles" id="vehicules">
+            <h2>Nos véhicules</h2>
 
-        <p class="section-description">
-            Nous vous proposons des services adaptés à vos besoins.
-        </p>
+            <p class="section-description">
+                Choisissez le véhicule qui correspond à vos besoins.
+            </p>
 
-        <div class="service-container">
+            <!-- Filtres permettant de choisir une categorie ou un tri -->
+            <div class="filters" aria-label="Filtres des véhicules">
+                <label class="sr-only" for="category-filter">
+                    Filtrer par catégorie
+                </label>
+                <select id="category-filter">
+                    <option value="">Toutes les catégories</option>
+                    <option value="Économique">Économique</option>
+                    <option value="Sportive">Sportive</option>
+                    <option value="Berline">Berline</option>
+                    <option value="SUV">SUV</option>
+                    <option value="Luxe">Luxe</option>
+                </select>
 
-            <div class="service-card">
-                <div class="service-icon">🚗</div>
-                <h3>Large choix</h3>
-                <p>Plusieurs catégories de voitures selon vos besoins.</p>
+                <label class="sr-only" for="price-sort">
+                    Trier les véhicules par tarif
+                </label>
+                <select id="price-sort">
+                    <option value="">Trier par tarif</option>
+                    <option value="asc">Prix croissant</option>
+                    <option value="desc">Prix décroissant</option>
+                </select>
             </div>
 
-            <div class="service-card">
-                <div class="service-icon">💰</div>
-                <h3>Prix accessibles</h3>
-                <p>Des tarifs adaptés à tous les budgets.</p>
-            </div>
+            <!-- Conteneur principal des cartes de vehicules -->
+            <div class="vehicle-container">
+                <!-- data-category et data-price servent au filtrage en JavaScript -->
+                <article class="vehicle-card"
+                         data-category="Économique"
+                         data-price="250">
+                    <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800"
+                         alt="Renault Clio blanche"
+                         loading="lazy">
 
-            <div class="service-card">
-                <div class="service-icon">⚡</div>
-                <h3>Réservation facile</h3>
-                <p>Réservez votre voiture en quelques étapes.</p>
-            </div>
+                    <div class="vehicle-info">
+                        <span class="category">Économique</span>
+                        <h3>Renault Clio</h3>
+                        <p>⛽ Essence | ⚙ Manuelle | 👥 5 places</p>
 
-        </div>
+                        <div class="price">
+                            250 DH <span>/ jour</span>
+                        </div>
 
-    </section>
-
-    <!-- LISTE DES VEHICULES -->
-    <section class="vehicles" id="vehicules">
-
-        <h2>Nos véhicules</h2>
-
-        <p class="section-description">
-            Choisissez le véhicule qui correspond à vos besoins.
-        </p>
-
-        <!-- FILTRES -->
-        <div class="filters">
-
-            <select id="category-filter">
-                <option value="">Toutes les catégories</option>
-                <option value="Économique">Économique</option>
-                <option value="Sportive">Sportive</option>
-                <option value="Berline">Berline</option>
-                <option value="SUV">SUV</option>
-                <option value="Luxe">Luxe</option>
-            </select>
-
-            <select id="price-sort">
-                <option value="">Trier par tarif</option>
-                <option value="asc">Prix croissant</option>
-                <option value="desc">Prix décroissant</option>
-            </select>
-
-        </div>
-
-        <!-- CARTES DES VOITURES -->
-        <div class="vehicle-container">
-
-            <div class="vehicle-card" data-category="Économique" data-price="250">
-                <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800"
-                     alt="Renault Clio">
-
-                <div class="vehicle-info">
-                    <span class="category">Économique</span>
-                    <h3>Renault Clio</h3>
-
-                    <p>⛽ Essence | ⚙ Manuelle | 👥 5 places</p>
-
-                    <div class="price">
-                        250 DH <span>/ jour</span>
+                        <a href="#reservation"
+                           class="reserve-button"
+                           data-vehicle="Renault Clio">
+                            Réserver
+                        </a>
                     </div>
+                </article>
 
-                    <a href="#reservation" class="reserve-button" data-vehicle="Renault Clio">
-                        Réserver
-                    </a>
-                </div>
-            </div>
+                <article class="vehicle-card"
+                         data-category="Sportive"
+                         data-price="900">
+                    <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800"
+                         alt="Chevrolet Camaro rouge"
+                         loading="lazy">
 
-            <div class="vehicle-card" data-category="Sportive" data-price="900">
-                <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800"
-                     alt="Chevrolet Camaro">
+                    <div class="vehicle-info">
+                        <span class="category">Sportive</span>
+                        <h3>Chevrolet Camaro</h3>
+                        <p>⛽ Essence | ⚙ Automatique | 👥 4 places</p>
 
-                <div class="vehicle-info">
-                    <span class="category">Sportive</span>
-                    <h3>Chevrolet Camaro</h3>
+                        <div class="price">
+                            900 DH <span>/ jour</span>
+                        </div>
 
-                    <p>⛽ Essence | ⚙ Automatique | 👥 4 places</p>
-
-                    <div class="price">
-                        900 DH <span>/ jour</span>
+                        <a href="#reservation"
+                           class="reserve-button"
+                           data-vehicle="Chevrolet Camaro">
+                            Réserver
+                        </a>
                     </div>
+                </article>
 
-                    <a href="#reservation" class="reserve-button" data-vehicle="Chevrolet Camaro">
-                        Réserver
-                    </a>
-                </div>
-            </div>
+                <article class="vehicle-card"
+                         data-category="SUV"
+                         data-price="1200">
+                    <img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=800"
+                         alt="Range Rover sur une route"
+                         loading="lazy">
 
-            <div class="vehicle-card" data-category="SUV" data-price="1200">
-                <img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=800"
-                     alt="Range Rover">
+                    <div class="vehicle-info">
+                        <span class="category">SUV</span>
+                        <h3>Range Rover</h3>
+                        <p>⛽ Diesel | ⚙ Automatique | 👥 5 places</p>
 
-                <div class="vehicle-info">
-                    <span class="category">SUV</span>
-                    <h3>Range Rover</h3>
+                        <div class="price">
+                            1200 DH <span>/ jour</span>
+                        </div>
 
-                    <p>⛽ Diesel | ⚙ Automatique | 👥 5 places</p>
-
-                    <div class="price">
-                        1200 DH <span>/ jour</span>
+                        <a href="#reservation"
+                           class="reserve-button"
+                           data-vehicle="Range Rover">
+                            Réserver
+                        </a>
                     </div>
-
-                    <a href="#reservation" class="reserve-button" data-vehicle="Range Rover">
-                        Réserver
-                    </a>
-                </div>
+                </article>
             </div>
+        </section>
 
-        </div>
+        <!-- SECTION RESERVATION : formulaire HTML -->
+        <section class="reservation" id="reservation">
+            <h2>Réserver votre véhicule</h2>
 
-    </section>
+            <p class="section-description">
+                Remplissez le formulaire pour envoyer votre demande.
+            </p>
 
-    <!-- RESERVATION -->
-    <section class="reservation" id="reservation">
-
-        <h2>Réserver votre véhicule</h2>
-
-        <p class="section-description">
-            Remplissez le formulaire pour envoyer votre demande.
-        </p>
-
-        <div class="reservation-box">
-
-            <form id="reservation-form">
-
-                <div class="form-group">
-                    <label>Nom complet</label>
-                    <input type="text" name="name" placeholder="Votre nom complet" required>
-                </div>
-
-                <div class="form-group">
-                    <label>Adresse e-mail</label>
-                    <input type="email" name="email" placeholder="exemple@gmail.com" required>
-                </div>
-
-                <div class="form-group">
-                    <label>Téléphone</label>
-                    <input type="tel" name="phone" placeholder="Votre numéro de téléphone" required>
-                </div>
-
-                <div class="form-group">
-                    <label>Choisir un véhicule</label>
-                    <select name="vehicle" id="reservation-vehicle" required>
-                        <option value="">Sélectionner une voiture</option>
-                        <option>Renault Clio</option>
-                        <option>Chevrolet Camaro</option>
-                        <option>Range Rover</option>
-                    </select>
-                </div>
-
-                <div class="form-row">
-
+            <div class="reservation-box">
+                <!-- required empeche l'envoi si un champ est vide -->
+                <form id="reservation-form">
                     <div class="form-group">
-                        <label>Date de départ</label>
-                        <input type="date" name="departure" id="departure-date"
-                               lang="fr" required>
+                        <label for="full-name">Nom complet</label>
+                        <input id="full-name"
+                               type="text"
+                               name="name"
+                               placeholder="Votre nom complet"
+                               required>
                     </div>
 
                     <div class="form-group">
-                        <label>Date de retour</label>
-                        <input type="date" name="return" id="return-date"
-                               lang="fr" required>
+                        <label for="email">Adresse e-mail</label>
+                        <input id="email"
+                               type="email"
+                               name="email"
+                               placeholder="exemple@gmail.com"
+                               required>
                     </div>
 
-                </div>
+                    <div class="form-group">
+                        <label for="phone">Téléphone</label>
+                        <input id="phone"
+                               type="tel"
+                               name="phone"
+                               placeholder="Votre numéro de téléphone"
+                               required>
+                    </div>
 
-                <button type="submit" class="submit-button">
-                    Envoyer ma demande
-                </button>
+                    <div class="form-group">
+                        <label for="reservation-vehicle">Choisir un véhicule</label>
+                        <select id="reservation-vehicle"
+                                name="vehicle"
+                                required>
+                            <option value="">Sélectionner une voiture</option>
+                            <option value="Renault Clio">Renault Clio</option>
+                            <option value="Chevrolet Camaro">Chevrolet Camaro</option>
+                            <option value="Range Rover">Range Rover</option>
+                        </select>
+                    </div>
 
-                <p id="reservation-message" aria-live="polite" style="margin-top: 15px; text-align: center;"></p>
+                    <!-- Form-row place les deux dates sur une seule ligne en grand écran -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="departure-date">Date de départ</label>
+                            <input id="departure-date"
+                                   type="date"
+                                   name="departure"
+                                   lang="fr"
+                                   required>
+                        </div>
 
-            </form>
+                        <div class="form-group">
+                            <label for="return-date">Date de retour</label>
+                            <input id="return-date"
+                                   type="date"
+                                   name="return"
+                                   lang="fr"
+                                   required>
+                        </div>
+                    </div>
 
-        </div>
+                    <button type="submit" class="submit-button">
+                        Envoyer ma demande
+                    </button>
 
-    </section>
+                    <!-- Zone dynamique utilisee pour afficher un message -->
+                    <p id="reservation-message"
+                       class="reservation-message"
+                       aria-live="polite"></p>
+                </form>
+            </div>
+        </section>
 
-    <!-- ESPACE ADMINISTRATION -->
-    <section class="admin" id="admin">
+        <!-- SECTION ADMINISTRATION : tableau des demandes -->
+        <section class="admin" id="admin">
+            <h2>Espace administration</h2>
 
-        <h2>Espace administration</h2>
+            <p class="section-description">
+                Gestion des demandes de location reçues.
+            </p>
 
-        <p class="section-description">
-            Gestion des demandes de location reçues.
-        </p>
+            <div class="admin-box">
+                <!-- table organise les demandes en lignes et colonnes -->
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Client</th>
+                            <th scope="col">Véhicule</th>
+                            <th scope="col">Départ</th>
+                            <th scope="col">Retour</th>
+                            <th scope="col">Statut</th>
+                        </tr>
+                    </thead>
 
-        <div class="admin-box">
+                    <tbody id="reservation-rows">
+                        <tr>
+                            <td>Ahmed</td>
+                            <td>Renault Clio</td>
+                            <td>15/12/2026</td>
+                            <td>18/12/2026</td>
+                            <td><span class="pending">En attente</span></td>
+                        </tr>
 
-            <table>
+                        <tr>
+                            <td>Yasmine</td>
+                            <td>Range Rover</td>
+                            <td>20/12/2026</td>
+                            <td>23/12/2026</td>
+                            <td><span class="accepted">Confirmée</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
 
-                <thead>
-                    <tr>
-                        <th>Client</th>
-                        <th>Véhicule</th>
-                        <th>Départ</th>
-                        <th>Retour</th>
-                        <th>Statut</th>
-                    </tr>
-                </thead>
-
-                <tbody id="reservation-rows">
-                    <tr>
-                        <td>Ahmed</td>
-                        <td>Renault Clio</td>
-                        <td>15/12/2026</td>
-                        <td>18/12/2026</td>
-                        <td><span class="pending">En attente</span></td>
-                    </tr>
-
-                    <tr>
-                        <td>Yasmine</td>
-                        <td>Range Rover</td>
-                        <td>20/12/2026</td>
-                        <td>23/12/2026</td>
-                        <td><span class="accepted">Confirmée</span></td>
-                    </tr>
-                </tbody>
-
-            </table>
-
-        </div>
-
-    </section>
-
-    <!-- FOOTER -->
+    <!-- PIED DE PAGE -->
     <footer>
-
         <div class="footer-logo">Auto<span>Rent.</span></div>
-
         <p>Votre confort, notre priorité.</p>
-
-        <p class="copyright">
-            © 2026 AutoRent - Tous droits réservés.
-        </p>
-
+        <p class="copyright">© 2026 AutoRent - Tous droits réservés.</p>
     </footer>
 
-    <script>
-        const categoryFilter = document.getElementById("category-filter");
-        const priceSort = document.getElementById("price-sort");
-        const vehicleContainer = document.querySelector(".vehicle-container");
-        const vehicleCards = Array.from(document.querySelectorAll(".vehicle-card"));
-
-        function updateVehicles() {
-            const selectedCategory = categoryFilter.value;
-
-            vehicleCards.forEach((card) => {
-                const matchesCategory =
-                    !selectedCategory ||
-                    card.dataset.category === selectedCategory;
-
-                card.hidden = !matchesCategory;
-            });
-
-            if (priceSort.value) {
-                const visibleCards = vehicleCards.filter((card) => !card.hidden);
-                const direction = priceSort.value === "asc" ? 1 : -1;
-
-                visibleCards
-                    .sort(
-                        (firstCard, secondCard) =>
-                            direction *
-                            (Number(firstCard.dataset.price) -
-                                Number(secondCard.dataset.price))
-                    )
-                    .forEach((card) => vehicleContainer.appendChild(card));
-            }
-        }
-
-        categoryFilter.addEventListener("change", updateVehicles);
-        priceSort.addEventListener("change", updateVehicles);
-
-        const reservationForm = document.getElementById("reservation-form");
-        const reservationVehicle = document.getElementById("reservation-vehicle");
-        const departureDate = document.getElementById("departure-date");
-        const returnDate = document.getElementById("return-date");
-        const reservationRows = document.getElementById("reservation-rows");
-        const reservationMessage = document.getElementById("reservation-message");
-
-        document.querySelectorAll(".reserve-button").forEach((button) => {
-            button.addEventListener("click", () => {
-                reservationVehicle.value = button.dataset.vehicle;
-            });
-        });
-
-        const today = new Date();
-        const todayValue = [
-            today.getFullYear(),
-            String(today.getMonth() + 1).padStart(2, "0"),
-            String(today.getDate()).padStart(2, "0")
-        ].join("-");
-
-        departureDate.min = todayValue;
-        returnDate.min = todayValue;
-
-        function formatDate(dateValue) {
-            return dateValue.includes("/")
-                ? dateValue
-                : dateValue.split("-").reverse().join("/");
-        }
-
-        function parseDate(dateValue) {
-            if (dateValue.includes("/")) {
-                const [day, month, year] = dateValue.split("/").map(Number);
-                return new Date(year, month - 1, day);
-            }
-
-            const [year, month, day] = dateValue.split("-").map(Number);
-            return new Date(year, month - 1, day);
-        }
-
-        departureDate.addEventListener("change", () => {
-            returnDate.min = departureDate.value || todayValue;
-
-            if (returnDate.value && returnDate.value < returnDate.min) {
-                returnDate.value = "";
-            }
-        });
-
-        function addReservationRow(reservation) {
-            const row = document.createElement("tr");
-
-            const nameCell = document.createElement("td");
-            nameCell.textContent = reservation.name;
-
-            const vehicleCell = document.createElement("td");
-            vehicleCell.textContent = reservation.vehicle;
-
-            const departureCell = document.createElement("td");
-            departureCell.textContent = formatDate(reservation.departure);
-
-            const returnCell = document.createElement("td");
-            returnCell.textContent = formatDate(reservation.returnDate);
-
-            const statusCell = document.createElement("td");
-            const status = document.createElement("span");
-            status.className = "pending";
-            status.textContent = "En attente";
-            statusCell.appendChild(status);
-
-            row.append(nameCell, vehicleCell, departureCell, returnCell, statusCell);
-            reservationRows.appendChild(row);
-        }
-
-        let savedReservations = [];
-
-        try {
-            savedReservations = JSON.parse(localStorage.getItem("reservations")) || [];
-        } catch {
-            savedReservations = [];
-        }
-
-        savedReservations.forEach(addReservationRow);
-
-        reservationForm.addEventListener("submit", (event) => {
-            event.preventDefault();
-
-            const departure = parseDate(departureDate.value);
-            const returnValue = parseDate(returnDate.value);
-
-            if (!departureDate.value || !returnDate.value) {
-                reservationMessage.style.color = "#b00020";
-                reservationMessage.textContent =
-                    "Sélectionnez les deux dates dans le calendrier.";
-                (!departureDate.value ? departureDate : returnDate).focus();
-                return;
-            }
-
-            if (returnValue < departure) {
-                reservationMessage.style.color = "#b00020";
-                reservationMessage.textContent =
-                    "La date de retour doit être après la date de départ.";
-                returnDate.focus();
-                return;
-            }
-
-            const formData = new FormData(reservationForm);
-            const reservation = {
-                name: formData.get("name").trim(),
-                email: formData.get("email").trim(),
-                phone: formData.get("phone").trim(),
-                vehicle: formData.get("vehicle"),
-                departure: formData.get("departure"),
-                returnDate: formData.get("return")
-            };
-
-            savedReservations.push(reservation);
-            localStorage.setItem("reservations", JSON.stringify(savedReservations));
-            addReservationRow(reservation);
-
-            reservationMessage.style.color = "green";
-            reservationMessage.textContent =
-                "Votre demande a été enregistrée et est visible dans l'administration.";
-
-            reservationForm.reset();
-            departureDate.min = todayValue;
-            returnDate.min = todayValue;
-        });
-    </script>
-
+    <!-- Script externe charge apres le HTML -->
+    <script src="script.js"></script>
 </body>
 </html>
-
