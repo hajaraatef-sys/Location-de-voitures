@@ -83,6 +83,108 @@ function formatDate(dateValue) {
     return dateValue.split("-").reverse().join("/");
 }
 
+// Configuration de la base locale IndexedDB.
+const DATABASE_NAME = "AutoRentDB";
+const DATABASE_VERSION = 1;
+const RESERVATION_STORE = "reservations";
+let database;
+
+function openDatabase() {
+    return new Promise((resolve, reject) => {
+        if (!("indexedDB" in window)) {
+            reject(new Error("IndexedDB n'est pas disponible dans ce navigateur."));
+            return;
+        }
+
+        const request = indexedDB.open(DATABASE_NAME, DATABASE_VERSION);
+
+        request.onupgradeneeded = () => {
+            const db = request.result;
+
+            if (!db.objectStoreNames.contains(RESERVATION_STORE)) {
+                const store = db.createObjectStore(RESERVATION_STORE, {
+                    keyPath: "id",
+                    autoIncrement: true
+                });
+                store.createIndex("vehicle", "vehicle", { unique: false });
+                store.createIndex("departure", "departure", { unique: false });
+                store.createIndex("status", "status", { unique: false });
+            }
+        };
+
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+    });
+}
+
+function normalizeReservation(reservation) {
+    return {
+        name: reservation.name || reservation.nom || "",
+        email: reservation.email || "",
+        phone: reservation.phone || reservation.telephone || "",
+        vehicle: reservation.vehicle || reservation.vehicule || "",
+        departure: reservation.departure || "",
+        returnDate: reservation.returnDate || reservation.return || "",
+        status: reservation.status || "En attente",
+        createdAt: reservation.createdAt || new Date().toISOString()
+    };
+}
+
+function migrateLegacyReservations(db) {
+    const storedValue = localStorage.getItem("reservations");
+    if (!storedValue) {
+        return Promise.resolve();
+    }
+
+    let legacyReservations;
+    try {
+        legacyReservations = JSON.parse(storedValue);
+    } catch {
+        return Promise.resolve();
+    }
+
+    if (!Array.isArray(legacyReservations) || legacyReservations.length === 0) {
+        localStorage.removeItem("reservations");
+        return Promise.resolve();
+    }
+
+    return new Promise((resolve, reject) => {
+        const transaction = db.transaction(RESERVATION_STORE, "readwrite");
+        const store = transaction.objectStore(RESERVATION_STORE);
+
+        legacyReservations.forEach((reservation) => {
+            store.add(normalizeReservation(reservation));
+        });
+
+        transaction.oncomplete = () => {
+            localStorage.removeItem("reservations");
+            resolve();
+        };
+        transaction.onerror = () => reject(transaction.error);
+        transaction.onabort = () => reject(transaction.error);
+    });
+}
+
+function getReservations(db) {
+    return new Promise((resolve, reject) => {
+        const transaction = db.transaction(RESERVATION_STORE, "readonly");
+        const request = transaction.objectStore(RESERVATION_STORE).getAll();
+
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+    });
+}
+
+function addReservation(db, reservation) {
+    return new Promise((resolve, reject) => {
+        const transaction = db.transaction(RESERVATION_STORE, "readwrite");
+        const request = transaction.objectStore(RESERVATION_STORE).add(reservation);
+
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+    });
+}
+
 // Cree une nouvelle ligne dans le tableau d'administration
 function addReservationRow(reservation) {
     const row = document.createElement("tr");
@@ -101,8 +203,13 @@ function addReservationRow(reservation) {
 
     const statusCell = document.createElement("td");
     const status = document.createElement("span");
-    status.className = "pending";
-    status.textContent = "En attente";
+    const normalizedStatus = reservation.status || "En attente";
+    const isConfirmed =
+        normalizedStatus === "Confirmée" ||
+        normalizedStatus === "Confirmee";
+
+    status.className = isConfirmed ? "accepted" : "pending";
+    status.textContent = normalizedStatus;
     statusCell.appendChild(status);
 
     row.append(
@@ -116,20 +223,24 @@ function addReservationRow(reservation) {
     reservationRows.appendChild(row);
 }
 
-// Charge les reservations deja sauvegrees dans le navigateur
-let savedReservations = [];
-
-try {
-    savedReservations =
-        JSON.parse(localStorage.getItem("reservations")) || [];
-} catch {
-    savedReservations = [];
-}
-
-savedReservations.forEach(addReservationRow);
+const databaseReady = openDatabase()
+    .then((db) => {
+        database = db;
+        return migrateLegacyReservations(db);
+    })
+    .then(() => getReservations(database))
+    .then((reservations) => {
+        reservations.forEach(addReservationRow);
+    })
+    .catch((error) => {
+        console.error(error);
+        reservationMessage.style.color = "#b00020";
+        reservationMessage.textContent =
+            "Impossible d'ouvrir la base locale : " + error.message;
+    });
 
 // Traite l'envoi du formulaire
-reservationForm.addEventListener("submit", (event) => {
+reservationForm.addEventListener("submit", async (event) => {
     event.preventDefault();
 
     if (!departureDate.value || !returnDate.value) {
@@ -158,27 +269,37 @@ reservationForm.addEventListener("submit", (event) => {
 
     const formData = new FormData(reservationForm);
 
-    const reservation = {
+    const reservation = normalizeReservation({
         name: formData.get("name").trim(),
         email: formData.get("email").trim(),
         phone: formData.get("phone").trim(),
         vehicle: formData.get("vehicle"),
         departure: formData.get("departure"),
-        returnDate: formData.get("return")
-    };
+        returnDate: formData.get("return"),
+        status: "En attente",
+        createdAt: new Date().toISOString()
+    });
 
-    savedReservations.push(reservation);
-    localStorage.setItem(
-        "reservations",
-        JSON.stringify(savedReservations)
-    );
-    addReservationRow(reservation);
+    try {
+        await databaseReady;
+        if (!database) {
+            throw new Error("La base locale n'a pas pu être initialisée.");
+        }
 
-    reservationMessage.style.color = "#008000";
-    reservationMessage.textContent =
-        "Votre demande a été enregistrée et est visible dans l'administration.";
+        await addReservation(database, reservation);
+        addReservationRow(reservation);
 
-    reservationForm.reset();
-    departureDate.min = todayValue;
-    returnDate.min = todayValue;
+        reservationMessage.style.color = "#008000";
+        reservationMessage.textContent =
+            "Votre demande a été enregistrée dans la base locale et est visible dans l'administration.";
+
+        reservationForm.reset();
+        departureDate.min = todayValue;
+        returnDate.min = todayValue;
+    } catch (error) {
+        console.error(error);
+        reservationMessage.style.color = "#b00020";
+        reservationMessage.textContent =
+            "La demande n'a pas pu être enregistrée : " + error.message;
+    }
 });
