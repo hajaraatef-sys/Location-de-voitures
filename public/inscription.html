@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Créer un compte - AutoRent</title>
+</head>
+<body>
+  <h1>Créer un compte</h1>
+  <form data-route="/inscription">
+    <p><input name="nom" placeholder="Nom" required></p>
+    <p><input name="email" type="email" placeholder="Email" required></p>
+    <p><input name="telephone" placeholder="Téléphone" required></p>
+    <p><input name="motDePasse" type="password" placeholder="Mot de passe (8 min.)" minlength="8" required></p>
+    <button>S'inscrire</button>
+  </form>
+  <p id="message"></p>
+  <a href="/connexion.html">Se connecter</a>
+  <script src="/auth.js"></script>
+</body>
+</html>
