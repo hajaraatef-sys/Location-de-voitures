@@ -59,4 +59,55 @@ CREATE TABLE reservation (
 ) ENGINE=InnoDB;
 
 -- Données de départ
-INSERT INTO categorie (nom) VALUES ('Économique'), ('Berline'), ('SUV'), ('Luxe');
+INSERT IGNORE INTO categorie (nom) VALUES ('Économique'), ('Berline'), ('SUV'), ('Luxe');
+
+INSERT INTO vehicule
+  (marque, modele, prixParJour, carburant, transmission, nbPlaces, image, statut, categorie_id)
+SELECT 'Renault', 'Clio', 250, 'Essence', 'Manuelle', 5,
+       'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=900&q=80',
+       'DISPONIBLE', id
+FROM categorie WHERE nom = 'Économique'
+AND NOT EXISTS (SELECT 1 FROM vehicule WHERE marque = 'Renault' AND modele = 'Clio');
+
+INSERT INTO vehicule
+  (marque, modele, prixParJour, carburant, transmission, nbPlaces, image, statut, categorie_id)
+SELECT 'Peugeot', '208', 280, 'Essence', 'Manuelle', 5,
+       'https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=900&q=80',
+       'DISPONIBLE', id
+FROM categorie WHERE nom = 'Économique'
+AND NOT EXISTS (SELECT 1 FROM vehicule WHERE marque = 'Peugeot' AND modele = '208');
+
+INSERT INTO vehicule
+  (marque, modele, prixParJour, carburant, transmission, nbPlaces, image, statut, categorie_id)
+SELECT 'Toyota', 'Corolla', 420, 'Hybride', 'Automatique', 5,
+       'https://images.unsplash.com/photo-1623869675785-0c3d2ec5ea0e?auto=format&fit=crop&w=900&q=80',
+       'DISPONIBLE', id
+FROM categorie WHERE nom = 'Berline'
+AND NOT EXISTS (SELECT 1 FROM vehicule WHERE marque = 'Toyota' AND modele = 'Corolla');
+
+INSERT INTO vehicule
+  (marque, modele, prixParJour, carburant, transmission, nbPlaces, image, statut, categorie_id)
+SELECT 'Range', 'Rover Evoque', 850, 'Diesel', 'Automatique', 5,
+       'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=900&q=80',
+       'DISPONIBLE', id
+FROM categorie WHERE nom = 'SUV'
+AND NOT EXISTS (SELECT 1 FROM vehicule WHERE marque = 'Range' AND modele = 'Rover Evoque');
+
+INSERT INTO vehicule
+  (marque, modele, prixParJour, carburant, transmission, nbPlaces, image, statut, categorie_id)
+SELECT 'Mercedes-Benz', 'Classe S', 1450, 'Essence', 'Automatique', 5,
+       'https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=900&q=80',
+       'DISPONIBLE', id
+FROM categorie WHERE nom = 'Luxe'
+AND NOT EXISTS (SELECT 1 FROM vehicule WHERE marque = 'Mercedes-Benz' AND modele = 'Classe S');
+
+-- Compte administrateur de démonstration : admin@autorent.local / Admin123!
+INSERT INTO utilisateur (nom, email, motDePasse)
+SELECT 'Administrateur', 'admin@autorent.local',
+       '$2y$10$pqXHU.RtNkJJHI3mwdn6QO8aAQc4VSzpR3zrEQFcGirittSTLONbS'
+WHERE NOT EXISTS (
+  SELECT 1 FROM utilisateur WHERE email = 'admin@autorent.local'
+);
+
+INSERT IGNORE INTO administrateur (id)
+SELECT id FROM utilisateur WHERE email = 'admin@autorent.local';

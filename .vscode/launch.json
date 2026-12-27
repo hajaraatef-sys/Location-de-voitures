@@ -1,0 +1,13 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "pwa-chrome",
+            "request": "launch",
+            "name": "AutoRent - Lancer dans Chrome",
+            "url": "http://localhost:8000/connexion.html",
+            "webRoot": "${workspaceFolder}/public",
+            "preLaunchTask": "AutoRent - Serveur PHP"
+        }
+    ]
+}
