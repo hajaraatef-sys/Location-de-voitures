@@ -12,17 +12,16 @@
 <body class="auth-page">
   <main class="auth-shell">
     <section class="auth-brand">
-      <a class="brand" href="/connexion.html" aria-label="Accueil AutoRent"><span class="brand-mark">A</span><span>AutoRent</span></a>
+      <a class="brand" href="/connexion.html" aria-label="Accueil AutoRent">
+        <span class="brand-word">Auto<span>Rent</span></span>
+      </a>
       <div class="auth-brand-content">
-        <p class="eyebrow">Roulez à votre rythme</p>
         <h1>Une nouvelle adresse pour vos prochains voyages.</h1>
         <p>Créez votre compte en quelques instants puis réservez parmi notre sélection de véhicules.</p>
       </div>
-      <div class="auth-proof"><strong>Réservation</strong><span>simple et sécurisée</span></div>
     </section>
     <section class="auth-panel">
       <div class="auth-card">
-        <p class="eyebrow">Nouveau chez nous</p>
         <h2>Créer un compte</h2>
         <p class="auth-lead">Toutes les informations sont nécessaires pour réserver.</p>
         <form data-route="/inscription">
@@ -33,8 +32,14 @@
           <label for="telephone">Téléphone</label>
           <input id="telephone" name="telephone" autocomplete="tel" placeholder="+212 600 000 000" required>
           <label for="motDePasse">Mot de passe</label>
-          <input id="motDePasse" name="motDePasse" type="password" autocomplete="new-password" minlength="8" placeholder="8 caractères minimum" required>
-          <button class="button primary" type="submit">Créer mon compte</button>
+          <div class="password-field">
+            <input id="motDePasse" name="motDePasse" type="password" autocomplete="new-password" minlength="8" placeholder="8 caractères minimum" required>
+            <button class="password-toggle" type="button" aria-label="Afficher le mot de passe" aria-controls="motDePasse" aria-pressed="false">
+              <svg class="eye-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.4 12s3.5-5.2 9.6-5.2S21.6 12 21.6 12 18.1 17.2 12 17.2 2.4 12 2.4 12Z"/><circle cx="12" cy="12" r="2.5"/></svg>
+              <svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 3 18 18M10.6 6.9A10.8 10.8 0 0 1 12 6.8c6.1 0 9.6 5.2 9.6 5.2a14.8 14.8 0 0 1-2.7 3M6.2 8.2A14.5 14.5 0 0 0 2.4 12s3.5 5.2 9.6 5.2c1.2 0 2.3-.2 3.3-.5"/><circle cx="12" cy="12" r="2.5"/></svg>
+            </button>
+          </div>
+          <button class="button primary submit-button" type="submit"><span>Créer mon compte</span></button>
         </form>
         <p id="message" class="form-message" role="status"></p>
         <p class="auth-switch">Déjà inscrit ? <a href="/connexion.html">Se connecter</a></p>

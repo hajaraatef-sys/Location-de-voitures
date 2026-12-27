@@ -10,61 +10,98 @@
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body class="app-page">
-  <aside class="sidebar">
-    <a class="brand" href="/app.html"><span class="brand-mark">A</span><span>AutoRent</span></a>
+  <aside class="sidebar" id="sidebar" aria-label="Navigation principale">
+    <a class="brand" href="/app.html">
+      <span class="brand-word">Auto<span>Rent</span></span>
+    </a>
     <nav>
-      <button class="nav-item active" data-view="fleet">Véhicules</button>
-      <button class="nav-item" data-view="reservations">Réservations</button>
-      <button class="nav-item admin-only" data-view="clients">Clients</button>
-      <button class="nav-item admin-only" data-view="categories">Catégories</button>
+      <button class="nav-item active" data-view="fleet" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16h16l-1.5-4.5A2.5 2.5 0 0 0 16.1 10H7.9a2.5 2.5 0 0 0-2.4 1.7L4 16Z"/><path d="M5.5 16v2M18.5 16v2M6.5 19.5h11"/><circle cx="7.5" cy="16" r="1"/><circle cx="16.5" cy="16" r="1"/></svg>
+        <span>Véhicules</span>
+      </button>
+      <button class="nav-item" data-view="reservations" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M7.5 3v4M16.5 3v4M3.5 9h17M7 13h3M14 13h3M7 16h3"/></svg>
+        <span>Réservations</span>
+      </button>
+      <button class="nav-item admin-only" data-view="clients" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.4-3.3 2.2-5 5.5-5s5.1 1.7 5.5 5M16 5.5a3 3 0 0 1 0 5.8M17 14c2.2.4 3.3 2 3.5 4"/></svg>
+        <span>Clients</span>
+      </button>
+      <button class="nav-item admin-only" data-view="categories" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/><rect x="13.5" y="13.5" width="7" height="7" rx="1"/></svg>
+        <span>Catégories</span>
+      </button>
     </nav>
     <div class="sidebar-user">
       <div class="avatar" id="avatar">A</div>
       <div><strong id="userName">Utilisateur</strong><small id="userRole">Client</small></div>
+      <button class="sidebar-logout" id="logoutButton" type="button" aria-label="Se déconnecter">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h5M14 8l4 4-4 4M18 12H9"/></svg>
+      </button>
     </div>
   </aside>
+  <button class="drawer-overlay" id="drawerOverlay" type="button" aria-label="Fermer le menu" tabindex="-1"></button>
 
   <main class="app-main">
     <header class="app-header">
-      <button class="menu-button" id="menuButton" aria-label="Ouvrir le menu">☰</button>
+      <button class="menu-button" id="menuButton" type="button" aria-label="Ouvrir le menu" aria-controls="sidebar" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
       <div>
-        <p class="eyebrow" id="pageEyebrow">Notre flotte</p>
         <h1 id="pageTitle">Véhicules disponibles</h1>
       </div>
-      <button class="button ghost" id="logoutButton">Déconnexion</button>
     </header>
 
     <section class="view active" id="fleetView">
       <div class="toolbar">
-        <label class="search"><span>⌕</span><input id="searchVehicles" placeholder="Rechercher une marque"></label>
-        <select id="categoryFilter" aria-label="Filtrer par catégorie"><option value="">Toutes les catégories</option></select>
-        <button class="button primary admin-only hidden" id="addVehicleButton">Ajouter un véhicule</button>
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+          <input id="searchVehicles" type="search" placeholder="Rechercher une marque ou un modèle">
+        </label>
+        <label class="filter-field">
+          <span>Catégorie</span>
+          <select id="categoryFilter" aria-label="Filtrer par catégorie"><option value="">Toutes les catégories</option></select>
+        </label>
+        <button class="button primary admin-only hidden" id="addVehicleButton" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          <span>Ajouter un véhicule</span>
+        </button>
       </div>
       <div class="stats" id="fleetStats"></div>
       <div class="vehicle-grid" id="vehicleGrid"><div class="loader">Chargement de la flotte…</div></div>
     </section>
 
     <section class="view" id="reservationsView">
-      <div class="section-heading"><div><p class="eyebrow">Suivi</p><h2 id="reservationsTitle">Mes réservations</h2></div></div>
+      <div class="section-heading"><h2 id="reservationsTitle">Mes réservations</h2></div>
       <div class="table-wrap"><table><thead id="reservationsHead"></thead><tbody id="reservationsBody"></tbody></table></div>
     </section>
 
     <section class="view" id="clientsView">
-      <div class="section-heading"><div><p class="eyebrow">Administration</p><h2>Clients</h2></div><label class="search"><span>⌕</span><input id="searchClients" placeholder="Nom, e-mail ou téléphone"></label></div>
+      <div class="section-heading">
+        <h2>Clients</h2>
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+          <input id="searchClients" type="search" placeholder="Nom, e-mail ou téléphone">
+        </label>
+      </div>
       <div class="table-wrap"><table><thead><tr><th>Nom</th><th>E-mail</th><th>Téléphone</th></tr></thead><tbody id="clientsBody"></tbody></table></div>
     </section>
 
     <section class="view" id="categoriesView">
-      <div class="section-heading"><div><p class="eyebrow">Administration</p><h2>Catégories</h2></div></div>
-      <form class="inline-form" id="categoryForm"><input name="nom" placeholder="Nouvelle catégorie" required><button class="button primary" type="submit">Ajouter</button></form>
+      <div class="section-heading"><h2>Catégories</h2></div>
+      <form class="inline-form" id="categoryForm">
+        <input name="nom" placeholder="Nouvelle catégorie" required>
+        <button class="button primary" type="submit">Ajouter</button>
+      </form>
       <div class="category-grid" id="categoryGrid"></div>
     </section>
   </main>
 
   <dialog id="bookingDialog">
     <form id="bookingForm">
-      <button type="button" class="dialog-close" id="closeBooking" aria-label="Fermer">×</button>
-      <p class="eyebrow">Votre réservation</p>
+      <button type="button" class="dialog-close" id="closeBooking" aria-label="Fermer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
       <h2 id="bookingTitle">Réserver</h2>
       <input type="hidden" name="vehicule_id">
       <label for="dateDepart">Date de départ</label><input id="dateDepart" name="dateDepart" type="date" required>
@@ -76,8 +113,10 @@
   </dialog>
   <dialog id="vehicleDialog">
     <form id="vehicleForm">
-      <button type="button" class="dialog-close" id="closeVehicle" aria-label="Fermer">×</button>
-      <p class="eyebrow">Flotte</p><h2 id="vehicleDialogTitle">Ajouter un véhicule</h2>
+      <button type="button" class="dialog-close" id="closeVehicle" aria-label="Fermer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+      <h2 id="vehicleDialogTitle">Ajouter un véhicule</h2>
       <input type="hidden" name="id">
       <div class="dialog-grid">
         <div><label>Marque</label><input name="marque" required></div>

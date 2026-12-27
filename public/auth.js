@@ -2,9 +2,22 @@ const form = document.querySelector('form');
 const message = document.querySelector('#message');
 const submit = form.querySelector('[type="submit"]');
 
+document.querySelectorAll('.password-toggle').forEach((toggle) => {
+    toggle.addEventListener('click', () => {
+        const input = document.getElementById(toggle.getAttribute('aria-controls'));
+        const show = input.type === 'password';
+        input.type = show ? 'text' : 'password';
+        toggle.setAttribute('aria-pressed', String(show));
+        toggle.setAttribute('aria-label', show ? 'Masquer le mot de passe' : 'Afficher le mot de passe');
+        toggle.classList.toggle('show', show);
+    });
+});
+
 form.addEventListener('submit', async (e) => {
     e.preventDefault();
     submit.disabled = true;
+    submit.classList.add('loading');
+    submit.setAttribute('aria-busy', 'true');
     message.className = 'form-message';
     message.textContent = '';
 
@@ -45,5 +58,7 @@ form.addEventListener('submit', async (e) => {
         console.error(error);
     } finally {
         submit.disabled = false;
+        submit.classList.remove('loading');
+        submit.removeAttribute('aria-busy');
     }
 });
