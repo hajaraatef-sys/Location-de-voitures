@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AutoRent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="app-page">
+  <aside class="sidebar">
+    <a class="brand" href="/app.html"><span class="brand-mark">A</span><span>AutoRent</span></a>
+    <nav>
+      <button class="nav-item active" data-view="fleet">Véhicules</button>
+      <button class="nav-item" data-view="reservations">Réservations</button>
+      <button class="nav-item admin-only" data-view="clients">Clients</button>
+      <button class="nav-item admin-only" data-view="categories">Catégories</button>
+    </nav>
+    <div class="sidebar-user">
+      <div class="avatar" id="avatar">A</div>
+      <div><strong id="userName">Utilisateur</strong><small id="userRole">Client</small></div>
+    </div>
+  </aside>
+
+  <main class="app-main">
+    <header class="app-header">
+      <button class="menu-button" id="menuButton" aria-label="Ouvrir le menu">☰</button>
+      <div>
+        <p class="eyebrow" id="pageEyebrow">Notre flotte</p>
+        <h1 id="pageTitle">Véhicules disponibles</h1>
+      </div>
+      <button class="button ghost" id="logoutButton">Déconnexion</button>
+    </header>
+
+    <section class="view active" id="fleetView">
+      <div class="toolbar">
+        <label class="search"><span>⌕</span><input id="searchVehicles" placeholder="Rechercher une marque"></label>
+        <select id="categoryFilter" aria-label="Filtrer par catégorie"><option value="">Toutes les catégories</option></select>
+        <button class="button primary admin-only hidden" id="addVehicleButton">Ajouter un véhicule</button>
+      </div>
+      <div class="stats" id="fleetStats"></div>
+      <div class="vehicle-grid" id="vehicleGrid"><div class="loader">Chargement de la flotte…</div></div>
+    </section>
+
+    <section class="view" id="reservationsView">
+      <div class="section-heading"><div><p class="eyebrow">Suivi</p><h2 id="reservationsTitle">Mes réservations</h2></div></div>
+      <div class="table-wrap"><table><thead id="reservationsHead"></thead><tbody id="reservationsBody"></tbody></table></div>
+    </section>
+
+    <section class="view" id="clientsView">
+      <div class="section-heading"><div><p class="eyebrow">Administration</p><h2>Clients</h2></div><label class="search"><span>⌕</span><input id="searchClients" placeholder="Nom, e-mail ou téléphone"></label></div>
+      <div class="table-wrap"><table><thead><tr><th>Nom</th><th>E-mail</th><th>Téléphone</th></tr></thead><tbody id="clientsBody"></tbody></table></div>
+    </section>
+
+    <section class="view" id="categoriesView">
+      <div class="section-heading"><div><p class="eyebrow">Administration</p><h2>Catégories</h2></div></div>
+      <form class="inline-form" id="categoryForm"><input name="nom" placeholder="Nouvelle catégorie" required><button class="button primary" type="submit">Ajouter</button></form>
+      <div class="category-grid" id="categoryGrid"></div>
+    </section>
+  </main>
+
+  <dialog id="bookingDialog">
+    <form id="bookingForm">
+      <button type="button" class="dialog-close" id="closeBooking" aria-label="Fermer">×</button>
+      <p class="eyebrow">Votre réservation</p>
+      <h2 id="bookingTitle">Réserver</h2>
+      <input type="hidden" name="vehicule_id">
+      <label for="dateDepart">Date de départ</label><input id="dateDepart" name="dateDepart" type="date" required>
+      <label for="dateRetour">Date de retour</label><input id="dateRetour" name="dateRetour" type="date" required>
+      <div class="booking-total" id="bookingTotal">Sélectionnez vos dates</div>
+      <p class="form-message" id="bookingMessage"></p>
+      <button class="button primary" type="submit">Confirmer la réservation</button>
+    </form>
+  </dialog>
+  <dialog id="vehicleDialog">
+    <form id="vehicleForm">
+      <button type="button" class="dialog-close" id="closeVehicle" aria-label="Fermer">×</button>
+      <p class="eyebrow">Flotte</p><h2 id="vehicleDialogTitle">Ajouter un véhicule</h2>
+      <input type="hidden" name="id">
+      <div class="dialog-grid">
+        <div><label>Marque</label><input name="marque" required></div>
+        <div><label>Modèle</label><input name="modele" required></div>
+        <div><label>Prix / jour</label><input name="prixParJour" type="number" min="1" required></div>
+        <div><label>Places</label><input name="nbPlaces" type="number" min="1" required></div>
+        <div><label>Carburant</label><input name="carburant" required></div>
+        <div><label>Transmission</label><input name="transmission" required></div>
+        <div><label>Catégorie</label><select name="categorie_id" required></select></div>
+        <div><label>Statut</label><select name="statut"><option>DISPONIBLE</option><option>EN_MAINTENANCE</option><option>INDISPONIBLE</option></select></div>
+      </div>
+      <label>URL de l'image</label><input name="image" type="url" placeholder="https://...">
+      <p class="form-message" id="vehicleMessage"></p>
+      <button class="button primary" type="submit">Enregistrer</button>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
