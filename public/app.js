@@ -16,6 +16,9 @@ document.querySelectorAll('.admin-only').forEach(el => {
   else el.classList.remove('hidden');
 });
 
+// Échappe le texte avant de l'insérer avec innerHTML
+const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (ch) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+
 async function api(url, options = {}) {
   const response = await fetch(url, { credentials: 'same-origin', ...options });
   const data = await response.json();
@@ -38,9 +41,9 @@ async function loadCategories() {
   categories = await api('/categories');
   const filter = $('#categoryFilter');
   const vehicleSelect = $('#vehicleForm [name="categorie_id"]');
-  filter.innerHTML = '<option value="">Toutes les catégories</option>' + categories.map(c => `<option value="${c.id}">${c.nom}</option>`).join('');
+  filter.innerHTML = '<option value="">Toutes les catégories</option>' + categories.map(c => `<option value="${c.id}">${esc(c.nom)}</option>`).join('');
   filter.value = '';
-  vehicleSelect.innerHTML = categories.map(c => `<option value="${c.id}">${c.nom}</option>`).join('');
+  vehicleSelect.innerHTML = categories.map(c => `<option value="${c.id}">${esc(c.nom)}</option>`).join('');
   renderCategories();
 }
 
@@ -67,10 +70,10 @@ function renderVehicles() {
   }
   vehicleGrid.innerHTML = filtered.map(v => `
     <article class="vehicle-card">
-      <img class="vehicle-photo" src="${vehicleImage(v)}" alt="${v.marque} ${v.modele}">
+      <img class="vehicle-photo" src="${esc(vehicleImage(v))}" alt="${esc(v.marque)} ${esc(v.modele)}">
       <div class="vehicle-card-body">
-        <div class="vehicle-card-top"><h3>${v.marque} ${v.modele}</h3><span class="status">${v.statut === 'DISPONIBLE' ? 'Disponible' : v.statut}</span></div>
-        <div class="vehicle-meta"><span>${v.transmission}</span><span>${v.carburant}</span><span>${v.nbPlaces} places</span></div>
+        <div class="vehicle-card-top"><h3>${esc(v.marque)} ${esc(v.modele)}</h3><span class="status ${v.statut}">${v.statut === 'DISPONIBLE' ? 'Disponible' : v.statut}</span></div>
+        <div class="vehicle-meta"><span>${esc(v.transmission)}</span><span>${esc(v.carburant)}</span><span>${v.nbPlaces} places</span></div>
         <div class="vehicle-bottom">
           <div class="price"><strong>${Number(v.prixParJour).toFixed(0)} DH</strong><span> / jour</span></div>
           ${role === 'administrateur'
@@ -140,9 +143,9 @@ async function loadReservations() {
     ? '<tr><th>Client</th><th>Véhicule</th><th>Dates</th><th>Total</th><th>Statut</th><th>Action</th></tr>'
     : '<tr><th>Véhicule</th><th>Dates</th><th>Total</th><th>Statut</th><th></th></tr>';
   $('#reservationsBody').innerHTML = rows.map(r => admin ? `
-    <tr><td>${r.nomClient}<br><small>${r.email}</small></td><td>${r.marque} ${r.modele}</td><td>${r.dateDepart}<br>${r.dateRetour}</td><td>${Number(r.prixTotal).toFixed(0)} DH</td><td><span class="badge ${r.statut}">${r.statut}</span></td>
+    <tr><td>${esc(r.nomClient)}<br><small>${esc(r.email)}</small></td><td>${esc(r.marque)} ${esc(r.modele)}</td><td>${r.dateDepart}<br>${r.dateRetour}</td><td>${Number(r.prixTotal).toFixed(0)} DH</td><td><span class="badge ${r.statut}">${r.statut}</span></td>
     <td>${r.statut === 'EN_ATTENTE' ? `<button class="button ghost reservation-action" data-id="${r.id}" data-status="ACCEPTEE">Accepter</button> <button class="button ghost reservation-action" data-id="${r.id}" data-status="REFUSEE">Refuser</button>` : ''}</td></tr>`
-    : `<tr><td>${r.marque} ${r.modele}</td><td>${r.dateDepart}<br>${r.dateRetour}</td><td>${Number(r.prixTotal).toFixed(0)} DH</td><td><span class="badge ${r.statut}">${r.statut}</span></td><td>${r.statut === 'EN_ATTENTE' ? `<button class="button ghost cancel-reservation" data-id="${r.id}">Annuler</button>` : ''}</td></tr>`).join('');
+    : `<tr><td>${esc(r.marque)} ${esc(r.modele)}</td><td>${r.dateDepart}<br>${r.dateRetour}</td><td>${Number(r.prixTotal).toFixed(0)} DH</td><td><span class="badge ${r.statut}">${r.statut}</span></td><td>${r.statut === 'EN_ATTENTE' ? `<button class="button ghost cancel-reservation" data-id="${r.id}">Annuler</button>` : ''}</td></tr>`).join('');
 }
 
 $('#reservationsBody').addEventListener('click', async (event) => {
@@ -158,20 +161,20 @@ $('#reservationsBody').addEventListener('click', async (event) => {
 
 async function loadClients(query = '') {
   const rows = await api(query ? `/rechercher-clients?q=${encodeURIComponent(query)}` : '/clients');
-  $('#clientsBody').innerHTML = rows.map(c => `<tr><td>${c.nom}</td><td>${c.email}</td><td>${c.telephone}</td></tr>`).join('');
+  $('#clientsBody').innerHTML = rows.map(c => `<tr><td>${esc(c.nom)}</td><td>${esc(c.email)}</td><td>${esc(c.telephone)}</td></tr>`).join('');
 }
 $('#searchClients').addEventListener('input', (event) => loadClients(event.target.value).catch(e => toast(e.message)));
 
 function renderCategories() {
-  $('#categoryGrid').innerHTML = categories.map(c => `<div class="category-card">${c.nom}<small> #${c.id}</small></div>`).join('');
+  $('#categoryGrid').innerHTML = categories.map(c => `<div class="category-card">${esc(c.nom)}<small> #${c.id}</small></div>`).join('');
 }
 $('#categoryForm').addEventListener('submit', async (event) => {
-  event.preventEvent?.();
   event.preventDefault();
-  const nom = new FormData(event.currentTarget).get('nom');
+  const form = event.currentTarget;
+  const nom = new FormData(form).get('nom');
   try {
     await api('/categories', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nom})});
-    event.currentTarget.reset();
+    form.reset();
     await loadCategories();
     toast('Catégorie ajoutée');
   } catch (error) { toast(error.message); }

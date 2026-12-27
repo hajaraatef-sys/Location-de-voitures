@@ -20,10 +20,10 @@ a{color:inherit}
 .auth-card{width:min(460px,100%)}
 .auth-card h2{font-size:2.35rem;margin:.1rem 0 .35rem}
 .auth-lead{color:var(--muted);margin:0 0 2rem}
-.auth-card form,.app-main form{display:flex;flex-direction:column}
-.auth-card label,.app-main dialog label{font-weight:700;font-size:.85rem;margin:.9rem 0 .45rem}
-.auth-card input,.app-main input,.app-main select{width:100%;height:48px;border:1px solid #dfe3ea;border-radius:10px;background:white;padding:0 14px;font:inherit;outline:none}
-.auth-card input:focus,.app-main input:focus,.app-main select:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(229,154,40,.13)}
+.auth-card form,.app-main form,dialog form{display:flex;flex-direction:column}
+.auth-card label,dialog label{font-weight:700;font-size:.85rem;margin:.9rem 0 .45rem}
+.auth-card input,.app-main input,.app-main select,dialog input,dialog select{width:100%;height:48px;border:1px solid #dfe3ea;border-radius:10px;background:white;padding:0 14px;font:inherit;outline:none}
+.auth-card input:focus,.app-main input:focus,.app-main select:focus,dialog input:focus,dialog select:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(229,154,40,.13)}
 .button{border:0;border-radius:10px;height:46px;padding:0 18px;font-weight:700;font-family:inherit;cursor:pointer}
 .button.primary{background:var(--orange);color:white}
 .button.primary:hover{background:var(--orange-dark)}
@@ -57,7 +57,7 @@ a{color:inherit}
 .vehicle-card{background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .vehicle-photo{height:190px;background:#e9ebef;object-fit:cover;width:100%}
 .vehicle-card-body{padding:17px}
-.vehicle-card-top{display:flex;justify-content:space-between;gap:8px}.vehicle-card h3{margin:0;font-size:1.05rem}.status{font-size:.68rem;padding:5px 8px;border-radius:20px;background:#eaf7ef;color:var(--green)}
+.vehicle-card-top{display:flex;justify-content:space-between;gap:8px}.vehicle-card h3{margin:0;font-size:1.05rem}.status{font-size:.68rem;padding:5px 8px;border-radius:20px;background:#eaf7ef;color:var(--green)}.status.EN_MAINTENANCE,.status.INDISPONIBLE{background:#fdeaea;color:#b63b3b}
 .vehicle-meta{display:flex;gap:12px;color:var(--muted);font-size:.78rem;margin:12px 0}.vehicle-bottom{display:flex;align-items:end;justify-content:space-between}.price strong{font-family:"Manrope";font-size:1.25rem}.price span{color:var(--muted);font-size:.75rem}.vehicle-bottom .button{height:38px;font-size:.82rem}
 .loader{text-align:center;padding:50px;color:var(--muted);grid-column:1/-1}
 .section-heading h2{margin:0;font-size:1.7rem}
@@ -67,7 +67,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:15px;bor
 .inline-form{flex-direction:row!important;max-width:500px;margin-bottom:20px}.inline-form input{flex:1}.inline-form .button{height:48px}
 .category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.category-card{background:white;border:1px solid var(--line);border-radius:12px;padding:18px;font-weight:700}
 dialog{border:0;border-radius:16px;padding:0;width:min(460px,calc(100% - 30px));box-shadow:0 24px 80px rgba(23,35,59,.25)}dialog::backdrop{background:rgba(23,35,59,.62)}
-dialog form{position:relative;padding:28px}.dialog-close{position:absolute;right:18px;top:14px;border:0;background:none;font-size:1.7rem;cursor:pointer}.app-main dialog h2{margin:.2rem 0 1.2rem}.app-main dialog input{margin-bottom:4px}.booking-total{background:#f7f8fa;border-radius:9px;padding:12px;margin:14px 0;font-weight:700}.app-main dialog .button{width:100%}
+dialog form{position:relative;padding:28px}.dialog-close{position:absolute;right:18px;top:14px;border:0;background:none;font-size:1.7rem;cursor:pointer}dialog h2{margin:.2rem 0 1.2rem}dialog input{margin-bottom:4px}.booking-total{background:#f7f8fa;border-radius:9px;padding:12px;margin:14px 0;font-weight:700}dialog .button{width:100%}
 .dialog-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dialog-grid label{display:block;margin:.45rem 0}.dialog-grid input,.dialog-grid select{margin:0}
 .toast{position:fixed;right:25px;bottom:25px;background:var(--navy);color:white;padding:13px 18px;border-radius:9px;transform:translateY(80px);opacity:0;transition:.25s;z-index:50}.toast.show{transform:none;opacity:1}
 .admin-only.hidden{display:none!important}
