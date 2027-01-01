@@ -38,7 +38,7 @@ header {
 .logo {
     font-size: 28px;
     font-weight: bold;
-    color: #142d4e;
+    color: #05452c;
 }
 
 .logo span,
@@ -63,7 +63,7 @@ header {
 }
 
 .nav-button {
-    background-color: #142d4e;
+    background-color: #05452c;
     color: white;
     padding: 12px 20px;
     border-radius: 6px;
@@ -127,7 +127,7 @@ header {
 section h2 {
     text-align: center;
     font-size: 32px;
-    color: #142d4e;
+    color: #05452c;
     margin-bottom: 15px;
 }
 
@@ -165,7 +165,7 @@ section h2 {
 }
 
 .service-card h3 {
-    color: #142d4e;
+    color: #05452c;
     margin-bottom: 15px;
 }
 
@@ -235,7 +235,7 @@ section h2 {
 
 .vehicle-info h3 {
     font-size: 22px;
-    color: #142d4e;
+    color: #05452c;
     margin-bottom: 15px;
 }
 
@@ -246,7 +246,7 @@ section h2 {
 }
 
 .price {
-    color: #142d4e;
+    color: #05452c;
     font-size: 24px;
     font-weight: bold;
     margin-bottom: 20px;
@@ -260,7 +260,7 @@ section h2 {
 
 .reserve-button {
     display: block;
-    background-color: #142d4e;
+    background-color: #05452c;
     color: white;
     text-align: center;
     padding: 13px;
@@ -290,7 +290,7 @@ section h2 {
 
 .form-group label {
     font-weight: bold;
-    color: #142d4e;
+    color: #05452c;
     margin-bottom: 10px;
 }
 
@@ -314,7 +314,7 @@ section h2 {
 
 .submit-button {
     width: 100%;
-    background-color: #142d4e;
+    background-color: #05452c;
     color: white;
     padding: 15px;
     border: none;
@@ -354,7 +354,7 @@ th, td {
 }
 
 th {
-    background-color: #142d4e;
+    background-color: #05452c;
     color: white;
 }
 
@@ -370,7 +370,7 @@ th {
 
 /* FOOTER */
 footer {
-    background-color: #142d4e;
+    background-color: #05452c;
     color: white;
     text-align: center;
     padding: 40px 20px;
