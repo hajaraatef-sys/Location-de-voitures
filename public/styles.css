@@ -1,4 +1,4 @@
-:root{--ink:#17233b;--muted:#718096;--cream:#f5f2ea;--white:#fff;--orange:#e59a28;--orange-dark:#c77812;--navy:#17233b;--line:#e7e9ee;--green:#20875a}
+:root{--ink:#073821;--muted:#718096;--cream:#f5f2ea;--white:#fff;--orange:#e59a28;--orange-dark:#c77812;--navy:#17233b;--line:#e7e9ee;--green:#20875a}
 *{box-sizing:border-box}
 body{margin:0;font-family:"DM Sans",sans-serif;color:var(--ink);background:#f7f8fa}
 h1,h2,h3,.brand{font-family:"Manrope",sans-serif}
